@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Studio des codes, AFREE et PR Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f1ff;--card:#fff;--ink:#1d1646;--soft:#655f8c;--line:#ddd8f5;--violet:#6236e8;--coral:#e5484d;--mint:#0f9f78;--amber:#b86e00}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#120e2b;--card:#1d1842;--ink:#f1efff;--soft:#a9a3d1;--line:#332c66;--violet:#8b6bff;--coral:#ff7a7f;--mint:#3ddcae;--amber:#ffbe4d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 90px}
+h1{font-size:2rem;font-weight:800;margin:8px 0 16px}
+section,details,li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+summary{cursor:pointer;font-weight:600}
+label{display:block;font-size:.85rem;color:var(--soft);margin-top:10px}
+input,select,button{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
+input,select{width:100%}
+button{cursor:pointer;font-weight:600;transition:transform .12s}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.main{width:100%;margin-top:14px;border:0;color:#fff;background:linear-gradient(100deg,#6236e8,#c2359b,#6236e8);background-size:200%;animation:flux 6s linear infinite}
+@keyframes flux{to{background-position:200%}}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+.ticket{margin:0 0 12px;padding:16px;border-radius:16px;color:#fff;background:#2b1b78;border:2px dashed #ffbe4d;text-align:center;animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.7) rotate(-3deg);opacity:0}}
+.ticket b{display:block;font:800 2rem ui-monospace,monospace;letter-spacing:.08em;user-select:all}
+.ticket button{background:#fff;color:#2b1b78;margin:8px 4px 0;padding:6px 12px}
+.bar{height:6px;background:#ffffff33;border-radius:6px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#3ddcae;transition:width 1s linear}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stats button{padding:8px 2px;font-size:.75rem}
+.stats b{display:block;font-size:1.5rem}
+.stats button[aria-pressed=true]{border-color:var(--violet);box-shadow:0 0 0 2px var(--violet)}
+ul{list-style:none;padding:0;margin-top:12px}
+li{border-left:6px solid var(--c)}
+li code{font-size:1.15rem;font-weight:700}
+.etat{float:right;color:var(--c);font-weight:600}
+li p{margin:4px 0 8px;color:var(--soft);font-size:.85rem;overflow-wrap:anywhere}
+li button{font-size:.8rem;padding:6px 10px}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:600px;margin:auto;padding:12px;border-radius:12px;background:var(--ink);color:var(--bg);overflow-wrap:anywhere}
+#msg:empty{display:none}
+
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 25% 30%,#7c4dff55,transparent 35%),radial-gradient(circle at 75% 35%,#ff4fa344,transparent 32%),radial-gradient(circle at 50% 78%,#19d3b044,transparent 35%);animation:aurore 18s ease-in-out infinite alternate}
+@keyframes aurore{to{transform:translate(8%,-6%) rotate(12deg)}}
+header h1{margin-bottom:0;font-size:2.4rem;background:linear-gradient(90deg,var(--violet),#e0489e,var(--mint),var(--violet));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flux 10s linear infinite}
+header p{margin:0 0 16px;color:var(--soft)}
+#point{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:8px}
+.ok #point{background:var(--mint);animation:pouls 1.6s infinite}
+@keyframes pouls{0%{box-shadow:0 0 0 0 var(--mint)}100%{box-shadow:0 0 0 9px transparent}}
+section,details,li{background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(12px);box-shadow:0 10px 30px #2a12800f}
+li.neuf{animation:entree .4s both}
+@keyframes entree{from{opacity:0;transform:translateX(-24px)}}
+.split{height:14px;border-radius:14px;background:var(--violet);overflow:hidden}
+.split i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e0489e,#ff8a4c);transition:width .8s cubic-bezier(.2,1,.3,1)}
+.legende{display:flex;justify-content:space-between;margin-top:6px;font-size:.85rem}
+#auto[aria-pressed=true]{background:var(--mint);color:#06281f}
+.confetti{position:fixed;top:-10px;width:8px;height:14px;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Studio des codes</h1><p><i id="point"></i><span id="statut">Non connecté</span></p></header>
+
+<details id="cnx" open>
+  <summary>Connexion</summary>
+  <label for="url">URL Supabase</label><input id="url" placeholder="https://xxx.supabase.co">
+  <label for="key">Clé publique (anon ou publishable)</label><input id="key">
+  <label for="mdp">Mot de passe admin</label><input id="mdp" type="password">
+  <button class="main" id="entrer">Se connecter</button>
+</details>
+
+<section>
+  <div class="row">
+    <div><label for="app">Application</label><select id="app"><option value="pr_assistant">PR Assistant</option><option value="jeu">AFREE</option></select></div>
+    <div><label for="minutes">Valable pendant</label><select id="minutes"><option value="10">10 minutes</option><option value="60">1 heure</option><option value="1440">24 heures</option></select></div>
+    <div><label for="nombre">Quantité</label><input id="nombre" type="number" min="1" max="20" value="1"></div>
+  </div>
+  <label for="note">Pour qui ? (facultatif)</label><input id="note" maxlength="80">
+  <button class="main" id="gen">Générer</button>
+</section>
+
+<div id="tickets"></div>
+<section><div class="split"><i id="part"></i></div><div class="legende"><span id="nAfree"></span><span id="nPr"></span></div></section>
+<div class="stats" id="stats"></div>
+<div class="row">
+  <input id="q" type="search" placeholder="Chercher un code ou un nom" aria-label="Chercher">
+  <select id="fapp" aria-label="Filtrer par application"><option value="">Toutes les applications</option><option value="pr_assistant">PR Assistant</option><option value="jeu">AFREE</option></select>
+</div>
+<div class="row" style="margin-top:8px"><select id="tri" aria-label="Trier"><option value="date">Plus récents</option><option value="nom">Par nom</option></select><button id="maj">Actualiser</button><button id="auto" aria-pressed="false">Suivi en direct</button><button id="csv">Exporter en CSV</button></div>
+<ul id="liste"></ul>
+<div id="msg" role="status"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const NOMS = {pr_assistant:'PR Assistant', jeu:'AFREE'};
+const ETATS = {attente:['En attente','--amber'], utilise:['Utilisé','--mint'], bloque:['Bloqué','--coral'], expire:['Expiré','--soft']};
+let codes = [], filtre = '', chrono, direct, anime = true;
+
+const lire = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
+for (const k of ['url','key']) {
+  $(k).value = lire(k);
+  $(k).onchange = () => { try { localStorage.setItem(k, $(k).value.trim()); } catch {} };
+}
+
+function dire(t) {
+  $('msg').textContent = t;
+  clearTimeout(chrono);
+  chrono = setTimeout(() => $('msg').textContent = '', 4000);
+}
+
+async function rpc(nom, args = {}) {
+  const base = $('url').value.trim().replace(/\/+$/, '');
+  if (!base.startsWith('https://')) throw new Error('Saisissez l’URL Supabase (https://…).');
+  const r = await fetch(base + '/rest/v1/rpc/' + nom, {
+    method:'POST',
+    headers:{apikey:$('key').value.trim(), 'Content-Type':'application/json'},
+    body: JSON.stringify({p_mdp:$('mdp').value, ...args})
+  });
+  const t = await r.text();
+  if (!r.ok) { let m = t; try { m = JSON.parse(t).message || t; } catch {} throw new Error(m); }
+  return t ? JSON.parse(t) : null;
+}
+
+const etat = c => c.bloque ? 'bloque' : c.active_le ? 'utilise' : new Date(c.expire) > new Date() ? 'attente' : 'expire';
+const date = d => d ? new Date(d).toLocaleString('fr-FR') : '';
+
+async function charger() {
+  codes = await rpc('admin_lister') || [];
+  document.querySelector('header').classList.add('ok');
+  $('statut').textContent = 'Connecté, mis à jour à ' + new Date().toLocaleTimeString('fr-FR');
+  afficher();
+}
+
+function bouton(texte, action) {
+  const b = document.createElement('button');
+  b.textContent = texte;
+  b.onclick = async () => {
+    b.disabled = true;
+    try { await action(); } catch (e) { dire(e.message); }
+    b.disabled = false;
+  };
+  return b;
+}
+
+async function copier(t) {
+  try { await navigator.clipboard.writeText(t); dire('Code copié'); }
+  catch { dire('Copie impossible : touchez longuement le code.'); }
+}
+
+const visibles = () => {
+  const q = $('q').value.trim().toLowerCase();
+  return codes.filter(c => (!$('fapp').value || c.app === $('fapp').value)
+    && (!filtre || etat(c) === filtre)
+    && (c.code + ' ' + (c.note || '')).toLowerCase().includes(q));
+};
+
+function afficher() {
+  $('stats').replaceChildren(...Object.entries(ETATS).map(([k, [nom]]) => {
+    const b = bouton(nom, () => { filtre = filtre === k ? '' : k; afficher(); });
+    const n = document.createElement('b');
+    n.textContent = codes.filter(c => etat(c) === k).length;
+    b.prepend(n);
+    b.setAttribute('aria-pressed', filtre === k);
+    return b;
+  }));
+  const liste = visibles();
+  if ($('tri').value === 'nom') liste.sort((a, b) => (a.note || '').localeCompare(b.note || ''));
+  const afree = codes.filter(c => c.app === 'jeu').length;
+  $('part').style.width = (codes.length ? afree / codes.length * 100 : 0) + '%';
+  $('nAfree').textContent = 'AFREE : ' + afree;
+  $('nPr').textContent = 'PR Assistant : ' + (codes.length - afree);
+  $('liste').replaceChildren(...liste.map((c, rang) => {
+    const [nom, couleur] = ETATS[etat(c)];
+    const li = document.createElement('li');
+    li.style.setProperty('--c', `var(${couleur})`);
+    const code = document.createElement('code'); code.textContent = c.code;
+    const s = document.createElement('span'); s.className = 'etat'; s.textContent = nom;
+    const p = document.createElement('p');
+    p.textContent = [NOMS[c.app] || c.app, c.note,
+      c.active_le ? 'activé le ' + date(c.active_le) : 'expire le ' + date(c.expire),
+      c.appareil && 'appareil ' + c.appareil].filter(Boolean).join(', ');
+    const actions = document.createElement('div'); actions.className = 'row';
+    actions.append(
+      bouton('Copier', () => copier(c.code)),
+      bouton(c.bloque ? 'Débloquer' : 'Bloquer', async () => {
+        await rpc('bloquer', {p_code:c.code, p_bloque:!c.bloque}); await charger();
+      }),
+      bouton('Libérer', async () => {
+        if (!confirm('Détacher ' + c.code + ' de son appareil ? Il pourra être réactivé pendant 10 minutes.')) return;
+        await rpc('admin_liberer', {p_code:c.code}); await charger();
+      }),
+      bouton('Supprimer', async () => {
+        if (!confirm('Supprimer définitivement ' + c.code + ' ?')) return;
+        await rpc('admin_supprimer', {p_code:c.code}); await charger();
+      }));
+    if (anime) { li.className = 'neuf'; li.style.animationDelay = Math.min(rang, 10) * 50 + 'ms'; }
+    li.append(code, s, p, actions);
+    return li;
+  }));
+  if (!liste.length) {
+    const li = document.createElement('li');
+    li.textContent = codes.length ? 'Aucun code ne correspond à ce filtre.' : 'Connectez-vous ou générez votre premier code.';
+    $('liste').append(li);
+  }
+}
+
+function ticket(c) {
+  const d = document.createElement('div'); d.className = 'ticket';
+  const b = document.createElement('b'); b.textContent = c.code;
+  const reste = document.createElement('span');
+  const barre = document.createElement('div'); barre.className = 'bar';
+  const i = document.createElement('i'); barre.append(i);
+  const fin = new Date(c.expire).getTime(), total = Math.max(1, fin - Date.now());
+  const tic = () => {
+    const ms = Math.max(0, fin - Date.now());
+    const s = Math.floor(ms / 1000);
+    reste.textContent = ms ? `${NOMS[c.app]}, encore ${Math.floor(s / 60)} min ${s % 60} s` : 'Expiré';
+    i.style.width = Math.min(100, ms / total * 100) + '%';
+    if (ms && d.isConnected) setTimeout(tic, 1000);
+  };
+  const texte = `Votre code ${NOMS[c.app]} : ${c.code} (à activer avant le ${date(c.expire)})`;
+  d.append(b, reste, barre,
+    bouton('Copier', () => copier(c.code)),
+    bouton('Envoyer par WhatsApp', () => { window.open('https://wa.me/?text=' + encodeURIComponent(texte), '_blank', 'noopener'); }));
+  $('tickets').append(d);
+  tic();
+}
+
+$('entrer').onclick = async () => {
+  try { await charger(); $('cnx').open = false; dire('Connecté'); } catch (e) { dire(e.message); }
+};
+$('gen').onclick = async () => {
+  $('gen').disabled = true;
+  try {
+    const neufs = await rpc('admin_creer', {p_app:$('app').value, p_note:$('note').value.trim(),
+      p_minutes:Number($('minutes').value), p_nombre:Number($('nombre').value)});
+    $('tickets').replaceChildren();
+    neufs.forEach(ticket);
+    fete();
+    await charger();
+  } catch (e) { dire(e.message); }
+  $('gen').disabled = false;
+};
+$('maj').onclick = () => charger().catch(e => dire(e.message));
+$('q').oninput = $('fapp').onchange = $('tri').onchange = afficher;
+function fete() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let n = 0; n < 60; n++) {
+    const e = document.createElement('i');
+    e.className = 'confetti';
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.background = ['#7c4dff','#ff4fa3','#19d3b0','#ffbe4d'][n % 4];
+    document.body.append(e);
+    e.animate([{transform:'none'}, {transform:`translate(${Math.random() * 120 - 60}px,105vh) rotate(${Math.random() * 900}deg)`}],
+      {duration:1200 + Math.random() * 1200, easing:'cubic-bezier(.3,.4,.7,1)'}).onfinish = () => e.remove();
+  }
+}
+$('auto').onclick = () => {
+  if (direct) { clearInterval(direct); direct = 0; }
+  else direct = setInterval(async () => {
+    anime = false;
+    try { await charger(); } catch (e) { dire(e.message); }
+    anime = true;
+  }, 15000);
+  $('auto').setAttribute('aria-pressed', !!direct);
+  dire(direct ? 'Actualisation toutes les 15 secondes' : 'Suivi arrêté');
+};
+$('csv').onclick = () => {
+  if (!codes.length) return dire('Aucun code à exporter.');
+  const cellule = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+  const cols = ['code','app','note','expire','appareil','active_le','bloque'];
+  const csv = [cols.join(';'), ...visibles().map(c => cols.map(k => cellule(c[k])).join(';'))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], {type:'text/csv'}));
+  a.download = 'codes.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+afficher();
+</script>
+</body>
+</html>
