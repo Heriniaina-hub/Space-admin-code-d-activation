@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR S. Auto · Espace créateur</title>
+<style>
+:root{--bg:#0b1020;--bg2:#121933;--card:rgba(255,255,255,.06);--bord:rgba(255,255,255,.1);--txt:#eef2ff;--soft:#9aa6c7;--acc:#f97316;--acc2:#e8472b;--ok:#22c55e;--ko:#ef4444;--r:18px}
+body.clair{--bg:#f3f5fb;--bg2:#ffffff;--card:#ffffff;--bord:#e3e7f2;--txt:#0f172a;--soft:#64748b}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+.fond{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 10% -10%,rgba(249,115,22,.22),transparent),radial-gradient(800px 500px at 110% 10%,rgba(99,102,241,.22),transparent),var(--bg)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes flot{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--card);border:1px solid var(--bord);transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}.btn:active{transform:scale(.96)}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;color:#fff}
+.btn.d{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4);color:#fca5a5}
+.btn.s{padding:6px 10px;font-size:13px;border-radius:9px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+input,select,textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--bord);border-radius:12px;padding:10px 12px;outline:0;transition:border .2s,box-shadow .2s}
+body.clair input,body.clair select,body.clair textarea{background:#f8fafc}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(249,115,22,.2)}
+label{display:block;font-size:12px;letter-spacing:.04em;color:var(--soft);margin:12px 0 5px;text-transform:uppercase}
+select option{color:#111}
+/* connexion */
+#login{min-height:100%;display:grid;place-items:center;padding:20px}
+.boite{width:min(420px,100%);background:var(--card);border:1px solid var(--bord);border-radius:26px;padding:30px;backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pop .6s both}
+.logo{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,#22335c,#0b1220);border:3px solid var(--acc2);display:grid;place-items:center;margin:0 auto 14px;animation:flot 4s ease-in-out infinite;box-shadow:0 14px 34px rgba(232,71,43,.35)}
+.logo b{font-size:25px;color:#fff;line-height:1}.logo i{display:block;font-style:normal;font-size:8px;letter-spacing:.18em;background:var(--acc2);color:#fff;border-radius:6px;padding:2px 7px;margin-top:3px}
+h1,h2,h3{margin:0}.centre{text-align:center}.soft{color:var(--soft)}
+/* application */
+#app{display:grid;grid-template-columns:240px 1fr;min-height:100%}
+aside{position:sticky;top:0;height:100vh;padding:20px 14px;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent);border-right:1px solid var(--bord);display:flex;flex-direction:column;gap:4px}
+aside .marque{display:flex;align-items:center;gap:10px;padding:6px 10px 18px;font-weight:800}
+aside .marque span{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-size:14px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:var(--soft);cursor:pointer;border:0;background:none;text-align:left;transition:all .2s;position:relative}
+.nav:hover{background:var(--card);color:var(--txt);transform:translateX(3px)}
+.nav.on{background:linear-gradient(135deg,rgba(249,115,22,.22),rgba(232,71,43,.12));color:var(--txt)}
+.nav.on:before{content:"";position:absolute;left:-14px;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--acc)}
+main{padding:26px clamp(14px,3vw,38px) 60px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;animation:up .5s both}
+.vue{animation:up .45s both}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.carte{background:var(--card);border:1px solid var(--bord);border-radius:var(--r);padding:18px;transition:transform .25s,box-shadow .25s;animation:up .5s both}
+.carte:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.stat b{display:block;font-size:34px;line-height:1.1;margin-top:6px}.stat small{color:var(--soft)}
+.barres{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:10px}
+.barres div{flex:1;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--acc),var(--acc2));min-height:4px;transition:height .8s cubic-bezier(.2,.9,.2,1);position:relative}
+.barres div:hover:after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000c;color:#fff;font-size:11px;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.outils{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}.outils input,.outils select{width:auto;min-width:160px}
+.tablewrap{overflow:auto;border-radius:var(--r);border:1px solid var(--bord);background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:640px}th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);text-align:left;padding:12px 14px;background:rgba(255,255,255,.03)}
+td{padding:11px 14px;border-top:1px solid var(--bord);vertical-align:middle}tr{transition:background .2s}tbody tr:hover{background:rgba(255,255,255,.04)}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.06em}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.b-ok{background:rgba(34,197,94,.16);color:#4ade80}.b-ko{background:rgba(239,68,68,.16);color:#f87171}.b-n{background:rgba(148,163,184,.18);color:var(--soft)}.b-o{background:rgba(249,115,22,.18);color:#fdba74}
+.vide{padding:46px;text-align:center;color:var(--soft)}
+.sk{height:16px;border-radius:8px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent) 0 0/200% 100%;animation:shimmer 1.2s infinite;margin:10px 0}
+/* fenêtre flottante */
+#modal{position:fixed;inset:0;display:none;place-items:center;padding:16px;background:rgba(2,6,23,.6);backdrop-filter:blur(6px);z-index:50}
+#modal.on{display:grid;animation:up .2s both}
+.fen{width:min(640px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--bord);border-radius:24px;padding:24px;box-shadow:0 40px 100px rgba(0,0,0,.55);animation:pop .3s both}
+.fen .ent{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ligne{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:10px;z-index:80}
+.toast{background:var(--bg2);border:1px solid var(--bord);border-left:4px solid var(--ok);padding:12px 16px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.4);animation:pop .3s both}
+.toast.ko{border-left-color:var(--ko)}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;display:inline-block;animation:spin .8s linear infinite;vertical-align:middle}
+.prog{height:8px;border-radius:8px;background:var(--card);overflow:hidden}.prog i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--acc),var(--acc2));animation:shimmer 1s linear infinite;background-size:200% 100%}
+/* design */
+.design{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.modeles{display:flex;flex-wrap:wrap;gap:10px}
+.modele{width:84px;height:62px;border-radius:14px;border:2px solid transparent;cursor:pointer;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;transition:transform .2s,border .2s}
+.modele:hover{transform:translateY(-3px) scale(1.04)}.modele.on{border-color:#fff;box-shadow:0 0 0 3px var(--acc)}
+.ecran{position:relative;background:linear-gradient(160deg,#1e293b,#0f172a);border-radius:30px;padding:16px;min-height:360px;border:8px solid #000;overflow:hidden}
+.pan{--acc:#e8472b;--fond:#111827;--txt:#fff;--ray:20px;background:var(--fond);color:var(--txt);border-radius:var(--ray);padding:12px;box-shadow:0 12px 32px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.1);transition:all .35s cubic-bezier(.2,.9,.2,1)}
+.pan .rang{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pan .pt{width:10px;height:10px;border-radius:50%;background:#22c55e}
+.pan .pb{border:0;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12px;background:rgba(255,255,255,.14);color:var(--txt)}.pan .pb.g{background:var(--acc);color:#fff}
+.pan .dk{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pan .ic{border:0;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.1);color:var(--txt)}
+.bul{--acc:#e8472b;position:absolute;right:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:flot 3.4s ease-in-out infinite}
+@media(max-width:860px){#app{grid-template-columns:1fr}aside{position:fixed;bottom:0;top:auto;height:auto;width:100%;flex-direction:row;overflow-x:auto;padding:8px;z-index:40;background:var(--bg2);border-right:0;border-top:1px solid var(--bord)}aside .marque{display:none}.nav{flex:none;padding:9px 12px}.nav.on:before{display:none}main{padding-bottom:90px}.design{grid-template-columns:1fr}.ligne{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="fond"></div>
+
+<section id="login">
+  <form class="boite" id="fLogin">
+    <div class="logo"><div class="centre"><b>PR</b><i>AUTO</i></div></div>
+    <h2 class="centre">Espace créateur</h2>
+    <p class="centre soft" style="margin:6px 0 4px">Codes, annonces, mises à jour et design de PR S. Auto</p>
+    <label>URL Supabase</label><input id="lUrl" placeholder="https://xxxx.supabase.co" required>
+    <label>Clé publique (anon / publishable)</label><input id="lKey" placeholder="eyJ… ou sb_publishable_…" required>
+    <label>E-mail administrateur</label><input id="lMail" type="email" autocomplete="username" required>
+    <label>Mot de passe</label><input id="lPass" type="password" autocomplete="current-password" required>
+    <button class="btn p" style="width:100%;margin-top:18px;padding:13px" id="lBtn">Se connecter</button>
+    <p class="soft centre" id="lErr" style="color:#f87171;min-height:20px;margin:10px 0 0"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside>
+    <div class="marque"><span>PR</span><div>PR S. Auto<div class="soft" style="font-size:12px;font-weight:500">Espace créateur</div></div></div>
+    <button class="nav on" data-v="dashboard">📊 <span>Tableau de bord</span></button>
+    <button class="nav" data-v="codes">🔑 <span>Codes</span></button>
+    <button class="nav" data-v="appareils">📱 <span>Appareils</span></button>
+    <button class="nav" data-v="annonces">📣 <span>Notifications</span></button>
+    <button class="nav" data-v="reponses">💬 <span>Réponses</span></button>
+    <button class="nav" data-v="demandes">📨 <span>Demandes</span></button>
+    <button class="nav" data-v="versions">⬆️ <span>Mises à jour</span></button>
+    <button class="nav" data-v="design">🎨 <span>Design</span></button>
+    <button class="nav" data-v="params">⚙️ <span>Paramètres</span></button>
+  </aside>
+  <main><div class="top"><h1 id="titre">Tableau de bord</h1><div><button class="btn s" id="btTheme">🌓</button> <button class="btn s" id="btOut">Déconnexion</button></div></div><div id="vue" class="vue"></div></main>
+</div>
+<div id="modal"></div><div id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var sb = null, moi = null;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var fdate = function (d) { return d ? new Date(d).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '—'; };
+  var NOMS = { dashboard: 'Tableau de bord', codes: 'Codes d\'activation', appareils: 'Appareils', annonces: 'Notifications et sondages', reponses: 'Réponses', demandes: 'Demandes de code', versions: 'Mises à jour', design: 'Design de l\'application', params: 'Paramètres' };
+
+  function toast(m, ko) {
+    var t = document.createElement('div'); t.className = 'toast' + (ko ? ' ko' : ''); t.textContent = m;
+    $('#toasts').appendChild(t); setTimeout(function () { t.style.transition = '.4s'; t.style.opacity = 0; t.style.transform = 'translateX(30px)'; setTimeout(function () { t.remove(); }, 400); }, 3200);
+  }
+  function modal(html, mount) {
+    var m = $('#modal'); m.innerHTML = '<div class="fen">' + html + '</div>'; m.classList.add('on');
+    m.onclick = function (e) { if (e.target === m) fermer(); };
+    var c = $('.x', m); if (c) c.onclick = fermer; if (mount) mount(m);
+  }
+  function fermer() { var m = $('#modal'); m.classList.remove('on'); m.innerHTML = ''; }
+  function copier(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Copié'); }, function () { toast('Copie impossible', true); }); }
+  function csv(nom, lignes) {
+    var b = new Blob(['\ufeff' + lignes.map(function (l) { return l.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\n')], { type: 'text/csv' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; a.click();
+  }
+  function chargement() { $('#vue').innerHTML = '<div class="carte"><div class="sk" style="width:40%"></div><div class="sk"></div><div class="sk" style="width:70%"></div></div>'; }
+  function err(e) { toast((e && e.message) || 'Erreur', true); }
+  function compter(el, n) { var t0 = performance.now(); (function f(t) { var p = Math.min(1, (t - t0) / 700); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0); }
+
+  // ---------- connexion ----------
+  var sauve = {}; try { sauve = JSON.parse(localStorage.getItem('pra') || '{}'); } catch (e) {}
+  $('#lUrl').value = sauve.url || ''; $('#lKey').value = sauve.key || ''; $('#lMail').value = sauve.mail || '';
+  $('#fLogin').onsubmit = function (ev) {
+    ev.preventDefault();
+    var url = $('#lUrl').value.trim().replace(/\/+$/, ''), key = $('#lKey').value.trim();
+    $('#lBtn').disabled = true; $('#lBtn').innerHTML = '<span class="spin"></span>'; $('#lErr').textContent = '';
+    sb = supabase.createClient(url, key);
+    sb.auth.signInWithPassword({ email: $('#lMail').value.trim(), password: $('#lPass').value }).then(function (r) {
+      if (r.error) throw r.error; moi = r.data.user;
+      return sb.from('admins').select('user_id').eq('user_id', moi.id);
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      if (!r.data.length) throw new Error('Ce compte n\'est pas administrateur (voir la dernière ligne du fichier SQL).');
+      localStorage.setItem('pra', JSON.stringify({ url: url, key: key, mail: $('#lMail').value.trim() }));
+      $('#login').hidden = true; $('#app').hidden = false; aller('dashboard');
+    }).catch(function (e) { $('#lErr').textContent = e.message || 'Connexion impossible'; sb.auth.signOut(); })
+      .then(function () { $('#lBtn').disabled = false; $('#lBtn').textContent = 'Se connecter'; });
+  };
+  $('#btOut').onclick = function () { sb.auth.signOut().then(function () { location.reload(); }); };
+  $('#btTheme').onclick = function () { document.body.classList.toggle('clair'); localStorage.setItem('prc', document.body.classList.contains('clair') ? '1' : ''); };
+  if (localStorage.getItem('prc')) document.body.classList.add('clair');
+  document.querySelectorAll('.nav').forEach(function (b) { b.onclick = function () { aller(b.dataset.v); }; });
+
+  var VUES = {};
+  function aller(v) {
+    document.querySelectorAll('.nav').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); });
+    $('#titre').textContent = NOMS[v]; var el = $('#vue'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    chargement(); VUES[v]().catch(err);
+  }
+
+  // ---------- tableau de bord ----------
+  VUES.dashboard = function () {
+    return Promise.all([sb.from('codes').select('code,utilise_par,actif'), sb.from('appareils').select('active_le,derniere_vue,expire_le,bloque,version,appareil'),
+      sb.from('demandes').select('id', { count: 'exact', head: true }), sb.from('reponses').select('id', { count: 'exact', head: true })]).then(function (r) {
+      var codes = r[0].data || [], app = r[1].data || [], now = Date.now();
+      var dispo = codes.filter(function (c) { return !c.utilise_par && c.actif; }).length;
+      var actifs = app.filter(function (a) { return a.derniere_vue && now - new Date(a.derniere_vue) < 864e5; }).length;
+      var jours = []; for (var i = 13; i >= 0; i--) { var d = new Date(now - i * 864e5); jours.push({ k: d.toISOString().slice(0, 10), n: 0 }); }
+      app.forEach(function (a) { var k = (a.active_le || '').slice(0, 10), j = jours.filter(function (x) { return x.k === k; })[0]; if (j) j.n++; });
+      var max = Math.max.apply(null, jours.map(function (j) { return j.n; }).concat([1]));
+      var cartes = [['Appareils activés', app.length, '📱'], ['Actifs sur 24 h', actifs, '⚡'], ['Codes disponibles', dispo, '🔑'], ['Codes utilisés', codes.length - dispo, '✅'], ['Demandes de code', r[2].count || 0, '📨'], ['Réponses reçues', r[3].count || 0, '💬']];
+      var recents = app.slice().sort(function (a, b) { return new Date(b.derniere_vue || 0) - new Date(a.derniere_vue || 0); }).slice(0, 6);
+      $('#vue').innerHTML = '<div class="grille">' + cartes.map(function (c, i) { return '<div class="carte stat" style="animation-delay:' + i * 70 + 'ms">' + c[2] + ' <small>' + c[0] + '</small><b data-n="' + c[1] + '">0</b></div>'; }).join('') + '</div>' +
+        '<div class="grille" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="carte"><h3>Activations · 14 jours</h3><div class="barres">' +
+        jours.map(function (j) { return '<div data-t="' + j.k + ' : ' + j.n + '" style="height:0" data-h="' + Math.max(4, Math.round(j.n / max * 100)) + '%"></div>'; }).join('') + '</div></div>' +
+        '<div class="carte"><h3>Dernières connexions</h3>' + (recents.length ? recents.map(function (a) { return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bord)"><span class="code">' + esc(a.appareil.slice(0, 8)) + '</span><span class="soft">v' + esc(a.version || '?') + ' · ' + fdate(a.derniere_vue) + '</span></div>'; }).join('') : '<p class="soft">Aucun appareil pour l\'instant.</p>') + '</div></div>';
+      document.querySelectorAll('[data-n]').forEach(function (e) { compter(e, +e.dataset.n); });
+      setTimeout(function () { document.querySelectorAll('[data-h]').forEach(function (e) { e.style.height = e.dataset.h; }); }, 60);
+      return null;
+    });
+  };
+
+  // ---------- codes ----------
+  VUES.codes = function () {
+    return sb.from('codes').select('*').order('cree_le', { ascending: false }).limit(2000).then(function (r) {
+      if (r.error) throw r.error; var liste = r.data;
+      $('#vue').innerHTML = '<div class="outils"><button class="btn p" id="gen">＋ Générer des codes</button><input id="q" placeholder="Rechercher…"><select id="f"><option value="">Tous</option><option value="d">Disponibles</option><option value="u">Utilisés</option><option value="x">Désactivés</option></select><button class="btn" id="cd">Copier les disponibles</button><button class="btn" id="ex">Exporter CSV</button></div><div class="tablewrap"><table><thead><tr><th>Code</th><th>État</th><th>Durée</th><th>Note</th><th>Utilisé par</th><th>Créé</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>';
+      function dessiner() {
+        var q = $('#q').value.toLowerCase(), f = $('#f').value;
+        var l = liste.filter(function (c) { var e = c.utilise_par ? 'u' : (!c.actif ? 'x' : 'd'); return (!f || f === e) && (!q || (c.code + ' ' + (c.note || '')).toLowerCase().indexOf(q) >= 0); });
+        $('#tb').innerHTML = l.length ? l.map(function (c) {
+          var e = c.utilise_par ? '<span class="badge b-n">Utilisé</span>' : (!c.actif ? '<span class="badge b-ko">Désactivé</span>' : '<span class="badge b-ok">Disponible</span>');
+          return '<tr><td class="code">' + esc(c.code) + '</td><td>' + e + '</td><td>' + (c.duree_jours ? c.duree_jours + ' j' : 'Illimitée') + '</td><td>' + esc(c.note) + '</td><td class="soft">' + esc((c.utilise_par || '—').slice(0, 8)) + '</td><td class="soft">' + fdate(c.cree_le) + '</td><td style="white-space:nowrap"><button class="btn s" data-a="cp" data-c="' + esc(c.code) + '">Copier</button> ' + (c.utilise_par ? '' : '<button class="btn s" data-a="tg" data-c="' + esc(c.code) + '">' + (c.actif ? 'Désactiver' : 'Activer') + '</button> ') + '<button class="btn s d" data-a="rm" data-c="' + esc(c.code) + '">✕</button></td></tr>';
+        }).join('') : '<tr><td colspan="7" class="vide">Aucun code</td></tr>';
+      }
+      dessiner(); $('#q').oninput = dessiner; $('#f').onchange = dessiner;
+      $('#tb').onclick = function (e) {
+        var b = e.target.closest('button'); if (!b) return; var c = b.dataset.c, ligne = liste.filter(function (x) { return x.code === c; })[0];
+        if (b.dataset.a === 'cp') copier(c);
+        if (b.dataset.a === 'tg') sb.from('codes').update({ actif: !ligne.actif }).eq('code', c).then(function (r) { if (r.error) return err(r.error); ligne.actif = !ligne.actif; dessiner(); toast('Mis à jour'); });
+        if (b.dataset.a === 'rm' && confirm('Supprimer le code ' + c + ' ?')) sb.from('codes').delete().eq('code', c).then(function (r) { if (r.error) return err(r.error); liste = liste.filter(function (x) { return x.code !== c; }); dessiner(); toast('Supprimé'); });
+      };
+      $('#cd').onclick = function () { copier(liste.filter(function (c) { return !c.utilise_par && c.actif; }).map(function (c) { return c.code; }).join('\n')); };
+      $('#ex').onclick = function () { csv('codes.csv', [['code', 'actif', 'duree_jours', 'note', 'utilise_par', 'utilise_le', 'cree_le']].concat(liste.map(function (c) { return [c.code, c.actif, c.duree_jours, c.note, c.utilise_par, c.utilise_le, c.cree_le]; }))); };
+      $('#gen').onclick = function () {
+        modal('<div class="ent"><h2>Générer des codes</h2><button class="btn s x">✕</button></div><div class="ligne"><div><label>Nombre</label><input id="gN" type="number" min="1" max="500" value="10"></div><div><label>Longueur</label><input id="gL" type="number" min="6" max="16" value="10"></div></div><div class="ligne"><div><label>Préfixe (facultatif)</label><input id="gP" placeholder="PR-" maxlength="8"></div><div><label>Durée d\'accès (jours, vide = illimitée)</label><input id="gD" type="number" min="1" placeholder="30"></div></div><label>Note</label><input id="gT" placeholder="Ex. client Marie"><button class="btn p" style="width:100%;margin-top:18px;padding:13px" id="gGo">Générer</button>', function () {
+          $('#gGo').onclick = function () {
+            var n = Math.min(500, +$('#gN').value || 1), L = +$('#gL').value || 10, p = $('#gP').value.toUpperCase(), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', lignes = [], vus = {};
+            while (lignes.length < n) { var a = new Uint32Array(L); crypto.getRandomValues(a); var c = p + Array.prototype.map.call(a, function (x) { return A[x % A.length]; }).join(''); if (!vus[c]) { vus[c] = 1; lignes.push({ code: c, note: $('#gT').value, duree_jours: +$('#gD').value || null }); } }
+            $('#gGo').disabled = true; sb.from('codes').insert(lignes).then(function (r) { if (r.error) { $('#gGo').disabled = false; return err(r.error); } fermer(); toast(n + ' code(s) créé(s)'); aller('codes'); });
+          };
+        });
+      };
+      return null;
+    });
+  };
+
+  // ---------- appareils ----------
+  VUES.appareils = function () {
+    return sb.from('appareils').select('*').order('derniere_vue', { ascending: false, nullsFirst: false }).then(function (r) {
+      if (r.error) throw r.error; var l = r.data;
+      $('#vue').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Appareil</th><th>Nom</th><th>Code</th><th>Activé</th><th>Expire</th><th>Dernière vue</th><th>Version</th><th></th></tr></thead><tbody id="tb">' + (l.length ? l.map(function (a) {
+        var exp = a.expire_le && new Date(a.expire_le) < new Date();
+        return '<tr><td class="code">' + esc(a.appareil.slice(0, 10)) + (a.bloque ? ' <span class="badge b-ko">Bloqué</span>' : '') + '</td><td>' + esc(a.nom) + '</td><td class="code">' + esc(a.code) + '</td><td class="soft">' + fdate(a.active_le) + '</td><td>' + (a.expire_le ? '<span class="badge ' + (exp ? 'b-ko' : 'b-o') + '">' + fdate(a.expire_le) + '</span>' : '<span class="badge b-ok">Illimité</span>') + '</td><td class="soft">' + fdate(a.derniere_vue) + '</td><td>' + esc(a.version || '—') + '</td><td style="white-space:nowrap"><button class="btn s" data-a="nom" data-i="' + esc(a.appareil) + '">Nommer</button> <button class="btn s" data-a="p30" data-i="' + esc(a.appareil) + '">+30 j</button> <button class="btn s" data-a="bl" data-i="' + esc(a.appareil) + '">' + (a.bloque ? 'Débloquer' : 'Bloquer') + '</button> <button class="btn s d" data-a="rm" data-i="' + esc(a.appareil) + '">✕</button></td></tr>';
+      }).join('') : '<tr><td colspan="8" class="vide">Aucun appareil activé</td></tr>') + '</tbody></table></div>';
+      $('#tb').onclick = function (e) {
+        var b = e.target.closest('button'); if (!b) return; var id = b.dataset.i, a = l.filter(function (x) { return x.appareil === id; })[0], q;
+        if (b.dataset.a === 'nom') { var n = prompt('Nom de cet appareil', a.nom || ''); if (n === null) return; q = sb.from('appareils').update({ nom: n }).eq('appareil', id); }
+        if (b.dataset.a === 'p30') { var base = a.expire_le && new Date(a.expire_le) > new Date() ? new Date(a.expire_le) : new Date(); q = sb.from('appareils').update({ expire_le: new Date(+base + 30 * 864e5).toISOString() }).eq('appareil', id); }
+        if (b.dataset.a === 'bl') q = sb.from('appareils').update({ bloque: !a.bloque }).eq('appareil', id);
+        if (b.dataset.a === 'rm') { if (!confirm('Retirer cet appareil ? Il devra saisir un nouveau code.')) return; q = sb.from('appareils').delete().eq('appareil', id); }
+        q.then(function (r) { if (r.error) return err(r.error); toast('Fait'); aller('appareils'); });
+      };
+      return null;
+    });
+  };
+
+  // ---------- notifications (annonces) avancées ----------
+  var MODELES_N = [
+    { nom: '👋 Bienvenue', type: 'info', icone: '👋', couleur: '#6366f1', style: 'carte', titre: 'Bienvenue dans PR S. Auto', texte: 'Merci de ta confiance. Active le démarrage automatique et laisse le robot travailler.' },
+    { nom: '🚀 Nouvelle version', type: 'maj', icone: '🚀', couleur: '#e8472b', style: 'plein', titre: 'Nouvelle version disponible', texte: 'Nouvelles fonctions et corrections. L\'application te proposera le téléchargement au prochain démarrage.' },
+    { nom: '🛠️ Maintenance', type: 'info', icone: '🛠️', couleur: '#f59e0b', style: 'bandeau', titre: 'Maintenance prévue', texte: 'Le service peut être indisponible quelques minutes. Merci de ta patience.' },
+    { nom: '🎁 Offre', type: 'info', icone: '🎁', couleur: '#ec4899', style: 'plein', titre: 'Offre spéciale', texte: 'Profite d\'un code à tarif réduit cette semaine. Demande-le sur WhatsApp.' },
+    { nom: '📊 Sondage', type: 'sondage', icone: '📊', couleur: '#06b6d4', style: 'carte', titre: 'Ton avis compte', texte: 'Es-tu satisfait de l\'application ?', options: ['Très satisfait', 'Satisfait', 'Peu satisfait'] },
+    { nom: '📝 Collecte numéro', type: 'champs', icone: '📝', couleur: '#22c55e', style: 'bandeau', titre: 'Confirme tes informations', texte: 'Renseigne ces champs pour recevoir ton avantage.', champs: ['Numéro de téléphone', 'Titulaire du numéro'] }
+  ];
+  var ICONES = ['📣', '🚀', '🎁', '🛠️', '⚠️', '✅', '📊', '📝', '🔥', '⭐', '💬', '🔔'];
+  function cs(a) { return { c: a.couleur || '#e8472b', st: a.style || 'carte' }; }
+  function carteApercu(a) {
+    var z = cs(a), plein = z.st === 'plein', fond = plein ? z.c : (z.st === 'bandeau' ? z.c + '22' : '#f9fafb'), bord = plein ? 'none' : (z.st === 'bandeau' ? '2px solid ' + z.c : '1px solid #e5e7eb'), tx = plein ? '#fff' : '#111827', so = plein ? '#f3f4f6' : '#4b5563';
+    var h = '<div style="background:' + fond + ';color:' + tx + ';border:' + bord + ';border-radius:16px;padding:14px 16px;text-align:left">' + (a.type === 'maj' ? '<div style="font-size:10px;letter-spacing:.12em;color:' + (plein ? '#fff' : z.c) + ';font-weight:800">MISE À JOUR</div>' : '') + '<b>' + esc((a.icone ? a.icone + '  ' : '') + (a.titre || 'Titre')) + '</b><div style="color:' + so + ';font-size:14px;margin-top:6px">' + esc(a.texte) + '</div>';
+    if (a.type === 'sondage') h += (a.options || []).map(function (o) { return '<div style="margin-top:8px;border:1px solid #d1d5db;background:#fff;color:#111;border-radius:12px;padding:9px;text-align:center">' + esc(o) + '</div>'; }).join('');
+    if (a.type === 'champs') h += (a.champs || []).map(function (o) { return '<div style="margin-top:8px;background:#f3f4f6;border-radius:12px;padding:10px;color:#9ca3af">' + esc(o) + '</div>'; }).join('') + '<div style="margin-top:10px;border-radius:24px;background:linear-gradient(90deg,#e8472b,#f97316);color:#fff;text-align:center;padding:10px;font-weight:700">Envoyer</div>';
+    return h + '</div>';
+  }
+  function iso(v) { return v ? new Date(v).toISOString().slice(0, 16) : ''; }
+  function editeurAnnonce(a, depart) {
+    a = a || depart || { type: 'info', titre: '', texte: '', options: [], champs: [], actif: true, icone: '📣', couleur: '#e8472b', style: 'carte', priorite: 0 };
+    modal('<div class="ent"><h2>' + (a.id ? 'Modifier' : 'Nouvelle') + ' notification</h2><button class="btn s x">✕</button></div><label>Modèles suggérés</label><div class="modeles" id="aM">' + MODELES_N.map(function (m, i) { return '<div class="modele" data-i="' + i + '" style="width:auto;padding:0 10px;background:' + m.couleur + '">' + m.nom + '</div>'; }).join('') + '</div><div class="ligne"><div><label>Type</label><select id="aT"><option value="info">Message</option><option value="maj">Mise à jour</option><option value="sondage">Sondage</option><option value="champs">Formulaire à champs</option></select></div><div><label>Style</label><select id="aS"><option value="carte">Carte</option><option value="bandeau">Bandeau coloré</option><option value="plein">Plein couleur</option></select></div></div><div class="ligne"><div><label>Couleur</label><input id="aC0" type="color"></div><div><label>Priorité (haute = en premier)</label><input id="aPr" type="number" value="0"></div></div><label>Icône</label><div style="display:flex;gap:6px;flex-wrap:wrap" id="aIc">' + ICONES.map(function (e) { return '<button type="button" class="btn s" data-e="' + e + '">' + e + '</button>'; }).join('') + '<input id="aI" style="width:70px" maxlength="4"></div><label>Titre</label><input id="aTi" maxlength="190"><label>Texte</label><textarea id="aTx" rows="3" maxlength="1900"></textarea><div id="aX"></div><div class="ligne"><div><label>Visible à partir de</label><input id="aD" type="datetime-local"></div><div><label>Jusqu\'au</label><input id="aF" type="datetime-local"></div></div><label><input id="aA" type="checkbox" style="width:auto"> Active</label><label>Aperçu sur l\'écran de code</label><div id="aP"></div><button class="btn p" style="width:100%;margin-top:16px;padding:13px" id="aGo">Publier</button>', function () {
+      $('#aT').value = a.type; $('#aS').value = a.style || 'carte'; $('#aC0').value = a.couleur || '#e8472b'; $('#aPr').value = a.priorite || 0; $('#aI').value = a.icone || ''; $('#aTi').value = a.titre; $('#aTx').value = a.texte; $('#aA').checked = a.actif !== false; $('#aD').value = iso(a.debut); $('#aF').value = iso(a.fin);
+      function lire() { return { type: $('#aT').value, style: $('#aS').value, couleur: $('#aC0').value, priorite: +$('#aPr').value || 0, icone: $('#aI').value, titre: $('#aTi').value, texte: $('#aTx').value, actif: $('#aA').checked, debut: $('#aD').value ? new Date($('#aD').value).toISOString() : null, fin: $('#aF').value ? new Date($('#aF').value).toISOString() : null, options: ($('#aO') ? $('#aO').value : '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean), champs: ($('#aC') ? $('#aC').value : '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean) }; }
+      function extra() { var t = $('#aT').value; $('#aX').innerHTML = t === 'sondage' ? '<label>Options (une par ligne)</label><textarea id="aO" rows="3"></textarea>' : (t === 'champs' ? '<label>Champs (un par ligne)</label><textarea id="aC" rows="3"></textarea>' : ''); if ($('#aO')) $('#aO').value = (a.options || []).join('\n'); if ($('#aC')) $('#aC').value = (a.champs || []).join('\n'); }
+      function apercu() { $('#aP').innerHTML = carteApercu(lire()); }
+      extra(); apercu();
+      $('.fen').oninput = apercu; $('.fen').onchange = apercu; $('#aT').onchange = function () { extra(); apercu(); };
+      $('#aIc').onclick = function (e) { var b = e.target.closest('button[data-e]'); if (b) { $('#aI').value = b.dataset.e; apercu(); } };
+      $('#aM').onclick = function (e) { var m = e.target.closest('.modele'); if (!m) return; var d = MODELES_N[m.dataset.i]; a = Object.assign({}, a, d, { id: a.id, actif: true }); $('#aT').value = d.type; $('#aS').value = d.style; $('#aC0').value = d.couleur; $('#aI').value = d.icone; $('#aTi').value = d.titre; $('#aTx').value = d.texte; extra(); apercu(); };
+      $('#aGo').onclick = function () { var d = lire(); if (!d.titre) return toast('Titre obligatoire', true); var q = a.id ? sb.from('annonces').update(d).eq('id', a.id) : sb.from('annonces').insert(d); q.then(function (r) { if (r.error) return err(r.error); fermer(); toast('Notification publiée'); aller('annonces'); }); };
+    });
+  }
+  VUES.annonces = function () {
+    return Promise.all([sb.from('annonces').select('*').order('priorite', { ascending: false }).order('id', { ascending: false }), sb.from('vues').select('annonce_id').limit(50000), sb.from('reponses').select('annonce_id').limit(50000)]).then(function (rr) {
+      if (rr[0].error) throw rr[0].error; var l = rr[0].data, nv = {}, nr = {};
+      (rr[1].data || []).forEach(function (v) { nv[v.annonce_id] = (nv[v.annonce_id] || 0) + 1; }); (rr[2].data || []).forEach(function (v) { nr[v.annonce_id] = (nr[v.annonce_id] || 0) + 1; });
+      var T = { info: 'Message', maj: 'Mise à jour', sondage: 'Sondage', champs: 'Formulaire' }, now = Date.now();
+      $('#vue').innerHTML = '<div class="outils"><button class="btn p" id="nv">＋ Nouvelle notification</button><span class="soft">Programmables, stylées, avec statistiques. Chaque notification s\'affiche une fois par téléphone, avant la vérification du code.</span></div><div class="grille" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">' + (l.length ? l.map(function (a, i) {
+        var prog = a.debut && new Date(a.debut) > now ? '<span class="badge b-o">Programmée ' + fdate(a.debut) + '</span>' : (a.fin && new Date(a.fin) < now ? '<span class="badge b-ko">Terminée</span>' : '');
+        return '<div class="carte" style="animation-delay:' + i * 50 + 'ms"><div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="badge b-o">' + T[a.type] + ' · priorité ' + a.priorite + '</span>' + prog + '<span class="badge ' + (a.actif ? 'b-ok' : 'b-n') + '">' + (a.actif ? 'Active' : 'Masquée') + '</span></div>' + carteApercu(a) + '<div class="soft" style="margin:10px 0 0;font-size:13px">👁 ' + (nv[a.id] || 0) + ' vue(s) · 💬 ' + (nr[a.id] || 0) + ' réponse(s)</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn s" data-a="ed" data-i="' + a.id + '">Modifier</button><button class="btn s" data-a="dup" data-i="' + a.id + '">Dupliquer</button><button class="btn s" data-a="tg" data-i="' + a.id + '">' + (a.actif ? 'Masquer' : 'Afficher') + '</button><button class="btn s d" data-a="rm" data-i="' + a.id + '">✕</button></div></div>';
+      }).join('') : '<div class="carte vide">Aucune notification. Touche « Nouvelle notification » : des modèles sont proposés.</div>') + '</div>';
+      $('#nv').onclick = function () { editeurAnnonce(); };
+      $('#vue').onclick = function (e) {
+        var b = e.target.closest('button[data-a]'); if (!b) return; var a = l.filter(function (x) { return x.id == b.dataset.i; })[0];
+        if (b.dataset.a === 'ed') editeurAnnonce(a);
+        if (b.dataset.a === 'dup') { var c = Object.assign({}, a); delete c.id; delete c.cree_le; c.titre += ' (copie)'; editeurAnnonce(null, c); }
+        if (b.dataset.a === 'tg') sb.from('annonces').update({ actif: !a.actif }).eq('id', a.id).then(function () { aller('annonces'); });
+        if (b.dataset.a === 'rm' && confirm('Supprimer cette notification, ses vues et ses réponses ?')) sb.from('annonces').delete().eq('id', a.id).then(function () { toast('Supprimée'); aller('annonces'); });
+      };
+      return null;
+    });
+  };
+
+  // ---------- réponses / demandes ----------
+  VUES.reponses = function () {
+    return sb.from('reponses').select('*, annonces(titre,type)').order('cree_le', { ascending: false }).limit(1000).then(function (r) {
+      if (r.error) throw r.error; var l = r.data;
+      $('#vue').innerHTML = '<div class="outils"><button class="btn" id="ex">Exporter CSV</button></div><div class="tablewrap"><table><thead><tr><th>Annonce</th><th>Réponse</th><th>Appareil</th><th>Date</th></tr></thead><tbody>' + (l.length ? l.map(function (x) { return '<tr><td>' + esc(x.annonces && x.annonces.titre) + '</td><td>' + Object.keys(x.donnees || {}).map(function (k) { return '<span class="badge b-n">' + esc(k) + '</span> ' + esc(x.donnees[k]); }).join('<br>') + '</td><td class="code soft">' + esc(x.appareil.slice(0, 8)) + '</td><td class="soft">' + fdate(x.cree_le) + '</td></tr>'; }).join('') : '<tr><td colspan="4" class="vide">Aucune réponse</td></tr>') + '</tbody></table></div>';
+      $('#ex').onclick = function () { csv('reponses.csv', [['annonce', 'donnees', 'appareil', 'date']].concat(l.map(function (x) { return [x.annonces && x.annonces.titre, JSON.stringify(x.donnees), x.appareil, x.cree_le]; }))); };
+      return null;
+    });
+  };
+  VUES.demandes = function () {
+    return sb.from('demandes').select('*').order('cree_le', { ascending: false }).then(function (r) {
+      if (r.error) throw r.error; var l = r.data;
+      $('#vue').innerHTML = '<div class="tablewrap"><table><thead><tr><th>Nom</th><th>Contact</th><th>Message</th><th>Date</th><th></th></tr></thead><tbody id="tb">' + (l.length ? l.map(function (x) { return '<tr><td>' + esc(x.nom) + '</td><td>' + esc(x.contact) + '</td><td>' + esc(x.message) + '</td><td class="soft">' + fdate(x.cree_le) + '</td><td><button class="btn s d" data-i="' + x.id + '">✕</button></td></tr>'; }).join('') : '<tr><td colspan="5" class="vide">Aucune demande (les demandes passent maintenant par WhatsApp)</td></tr>') + '</tbody></table></div>';
+      $('#tb').onclick = function (e) { var b = e.target.closest('button'); if (b) sb.from('demandes').delete().eq('id', b.dataset.i).then(function () { aller('demandes'); }); };
+      return null;
+    });
+  };
+
+  // ---------- mises à jour ----------
+  VUES.versions = function () {
+    return sb.from('versions').select('*').order('version_code', { ascending: false }).then(function (r) {
+      if (r.error) throw r.error; var l = r.data, mx = l.length ? l[0].version_code : 0;
+      var mo = function (o) { return o ? (o / 1048576).toFixed(1).replace('.', ',') + ' Mo' : '—'; };
+      $('#vue').innerHTML = '<div class="grille" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))"><div class="carte"><h3>Publier une mise à jour</h3><p class="soft" style="margin-top:4px">Les applications ouvertes se ferment et proposent le téléchargement dans l\'application, avec la taille et la barre de progression.</p><div class="ligne"><div><label>Version code (entier, supérieur à ' + mx + ')</label><input id="vC" type="number" value="' + (mx + 1) + '"></div><div><label>Nom de version</label><input id="vN" placeholder="7.0"></div></div><label>Fichier APK</label><input id="vF" type="file" accept=".apk"><label>Notes</label><textarea id="vT" rows="3" placeholder="Nouveautés…"></textarea><label><input id="vO" type="checkbox" style="width:auto" checked> Mise à jour obligatoire (bloque l\'application)</label><div id="vP" style="margin-top:12px"></div><button class="btn p" id="vGo" style="width:100%;margin-top:12px;padding:13px">Envoyer et publier</button></div><div class="carte"><h3>Historique</h3>' + (l.length ? '<div class="tablewrap" style="margin-top:10px;border:0"><table style="min-width:0"><tbody>' + l.map(function (v) { return '<tr><td><b>' + esc(v.version_name) + '</b><div class="soft" style="font-size:12px">code ' + v.version_code + ' · ' + mo(v.taille_octets) + ' · ' + fdate(v.cree_le) + '</div></td><td><span class="badge ' + (v.actif ? 'b-ok' : 'b-n') + '">' + (v.actif ? 'Active' : 'Retirée') + '</span></td><td style="white-space:nowrap"><button class="btn s" data-a="tg" data-i="' + v.id + '">' + (v.actif ? 'Retirer' : 'Activer') + '</button> <button class="btn s d" data-a="rm" data-i="' + v.id + '">✕</button></td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="soft">Aucune version publiée.</p>') + '</div></div>';
+      $('#vGo').onclick = function () {
+        var f = $('#vF').files[0], code = +$('#vC').value, nom = $('#vN').value.trim();
+        if (!f || !code || !nom) return toast('Fichier, code et nom de version obligatoires', true);
+        $('#vGo').disabled = true; $('#vP').innerHTML = '<div class="prog"><i></i></div><p class="soft" style="margin:6px 0 0">Envoi de ' + mo(f.size) + '…</p>';
+        var chemin = 'pr-s-auto-' + code + '.apk';
+        sb.storage.from('apk').upload(chemin, f, { upsert: true, contentType: 'application/vnd.android.package-archive' }).then(function (u) {
+          if (u.error) throw u.error; var url = sb.storage.from('apk').getPublicUrl(chemin).data.publicUrl;
+          return sb.from('versions').insert({ version_code: code, version_name: nom, apk_url: url, taille_octets: f.size, notes: $('#vT').value, obligatoire: $('#vO').checked });
+        }).then(function (r) { if (r.error) throw r.error; toast('Mise à jour publiée'); aller('versions'); }).catch(function (e) { err(e); $('#vGo').disabled = false; $('#vP').innerHTML = ''; });
+      };
+      $('#vue').onclick = function (e) {
+        var b = e.target.closest('button[data-a]'); if (!b) return; var v = l.filter(function (x) { return x.id == b.dataset.i; })[0];
+        if (b.dataset.a === 'tg') sb.from('versions').update({ actif: !v.actif }).eq('id', v.id).then(function () { aller('versions'); });
+        if (b.dataset.a === 'rm' && confirm('Supprimer cette version ?')) sb.from('versions').delete().eq('id', v.id).then(function () { aller('versions'); });
+      };
+      return null;
+    });
+  };
+
+  // ---------- design ----------
+  var MODELES = [
+    { nom: 'Classique', accent: '#e8472b', fond: '#111827', texte: '#ffffff', rayon: 20 },
+    { nom: 'Nuit bleue', accent: '#6366f1', fond: '#0f172a', texte: '#e0e7ff', rayon: 24 },
+    { nom: 'Océan', accent: '#06b6d4', fond: '#082f49', texte: '#ecfeff', rayon: 22 },
+    { nom: 'Forêt', accent: '#22c55e', fond: '#052e16', texte: '#f0fdf4', rayon: 18 },
+    { nom: 'Rose', accent: '#ec4899', fond: '#2a0a1d', texte: '#fdf2f8', rayon: 26 },
+    { nom: 'Or noir', accent: '#f59e0b', fond: '#000000', texte: '#fffbeb', rayon: 14 },
+    { nom: 'Clair', accent: '#e8472b', fond: '#ffffff', texte: '#111827', rayon: 20 },
+    { nom: 'Carré net', accent: '#ef4444', fond: '#18181b', texte: '#fafafa', rayon: 4 }
+  ];
+  VUES.design = function () {
+    return sb.from('config').select('valeur').eq('cle', 'theme').then(function (r) {
+      var t = (r.data && r.data[0] && r.data[0].valeur) || MODELES[0]; try { var br = JSON.parse(localStorage.getItem('prbrouillon') || 'null'); if (br) t = br; } catch (e) {}
+      t.liens = t.liens || []; t.anim = t.anim !== false;
+      $('#vue').innerHTML = '<div class="design"><div class="carte"><h3>Modèles</h3><div class="modeles" id="mods" style="margin-top:12px">' + MODELES.map(function (m, i) { return '<div class="modele" data-i="' + i + '" style="background:linear-gradient(135deg,' + m.fond + ',' + m.accent + ')">' + m.nom + '</div>'; }).join('') + '</div><div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn s" id="dSug">🎲 Suggérer une palette</button><span class="soft" id="dCt" style="font-size:13px"></span></div><div class="ligne"><div><label>Accent (boutons)</label><input type="color" id="dA"></div><div><label>Fond du panneau</label><input type="color" id="dF"></div></div><div class="ligne"><div><label>Texte</label><input type="color" id="dT"></div><div><label>Arrondi : <span id="dRv"></span> px</label><input type="range" id="dR" min="0" max="32"></div></div><label><input type="checkbox" id="dAn" style="width:auto"> Animations (apparition, bulle)</label><label>Liens rapides (icônes cliquables dans le panneau, liens https vers Instagram, X, GitHub, YouTube, Discord, pr.social)</label><div id="dL"></div><button class="btn s" id="dAdd" style="margin-top:8px">＋ Ajouter un lien</button><div style="display:flex;gap:10px;margin-top:20px"><button class="btn" id="dBr">Enregistrer le brouillon</button><button class="btn p" id="dPub" style="flex:1">Publier dans l\'application</button></div><p class="soft" style="font-size:13px">L\'application récupère le design à chaque ouverture. Tu peux tester ici avant de publier.</p></div><div class="carte"><h3>Aperçu en direct</h3><div class="ecran"><div class="pan" id="pv"><div class="rang"><span class="pt"></span><b style="flex:1">MARCHE</b><button class="pb">PAUSE</button><button class="pb">🙋 OFF</button><button class="pb">⚙</button><button class="pb">—</button></div><div style="font-size:12px;opacity:.8;margin-top:6px">Action automatique · 12/50/h · validées 340</div><div class="dk" id="pvD"></div></div><div class="bul" id="pvB">PR</div></div></div></div>';
+      function maj() {
+        t.accent = $('#dA').value; t.fond = $('#dF').value; t.texte = $('#dT').value; t.rayon = +$('#dR').value; t.anim = $('#dAn').checked;
+        t.liens = Array.prototype.map.call(document.querySelectorAll('#dL .lk'), function (r) { return { icone: $('.i', r).value || '🔗', nom: $('.n', r).value, url: $('.u', r).value.trim() }; }).filter(function (x) { return x.url; });
+        var p = $('#pv'); p.style.setProperty('--acc', t.accent); p.style.setProperty('--fond', t.fond); p.style.setProperty('--txt', t.texte); p.style.setProperty('--ray', t.rayon + 'px'); $('#pvB').style.setProperty('--acc', t.accent); $('#pvB').style.animation = t.anim ? '' : 'none'; $('#dRv').textContent = t.rayon;
+        $('#pvD').innerHTML = t.liens.map(function (x) { return '<button class="ic">' + esc(x.icone) + ' ' + esc(x.nom) + '</button>'; }).join('');
+        document.querySelectorAll('.pb.g,.pb:nth-child(3)').forEach(function (b) { b.style.background = t.accent; b.style.color = '#fff'; });
+      }
+      function lignesLiens() { $('#dL').innerHTML = t.liens.map(function (x, i) { return '<div class="lk" style="display:grid;grid-template-columns:56px 1fr 2fr 36px;gap:6px;margin-top:6px"><input class="i" value="' + esc(x.icone) + '" maxlength="4"><input class="n" placeholder="Nom" value="' + esc(x.nom) + '"><input class="u" placeholder="https://…" value="' + esc(x.url) + '"><button class="btn s d" data-i="' + i + '">✕</button></div>'; }).join(''); }
+      function remplir() { $('#dA').value = t.accent; $('#dF').value = t.fond; $('#dT').value = t.texte; $('#dR').value = t.rayon; $('#dAn').checked = t.anim; lignesLiens(); maj(); }
+      remplir();
+      $('#mods').onclick = function (e) { var m = e.target.closest('.modele'); if (!m) return; var d = MODELES[m.dataset.i]; t.accent = d.accent; t.fond = d.fond; t.texte = d.texte; t.rayon = d.rayon; t.nomModele = d.nom; document.querySelectorAll('.modele').forEach(function (x) { x.classList.toggle('on', x === m); }); remplir(); };
+      function h2x(hh, ss, ll) { ss /= 100; ll /= 100; var k = function (n) { return (n + hh / 30) % 12; }, a = ss * Math.min(ll, 1 - ll), f = function (n) { var c = ll - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return ('0' + Math.round(255 * c).toString(16)).slice(-2); }; return '#' + f(0) + f(8) + f(4); }
+      function lum(x) { var c = [1, 3, 5].map(function (i) { var v = parseInt(x.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+      function contraste() { var a = lum($('#dF').value), b = lum($('#dT').value), r = (Math.max(a, b) + .05) / (Math.min(a, b) + .05); $('#dCt').textContent = 'Lisibilité : ' + r.toFixed(1) + ':1 ' + (r >= 4.5 ? '✅ bonne' : (r >= 3 ? '⚠️ moyenne' : '❌ trop faible')); }
+      $('#dSug').onclick = function () { var hu = Math.floor(Math.random() * 360), clair = Math.random() < .2; $('#dA').value = h2x(hu, 85, 55); $('#dF').value = clair ? h2x(hu, 30, 96) : h2x(hu, 45, 9); $('#dT').value = clair ? '#111827' : '#f8fafc'; $('#dR').value = [6, 14, 20, 26, 30][Math.floor(Math.random() * 5)]; maj(); contraste(); };
+      $('.design').addEventListener('input', contraste); contraste();
+      $('.design').oninput = maj;
+      $('#dAdd').onclick = function () { maj(); t.liens.push({ icone: '🔗', nom: '', url: '' }); lignesLiens(); };
+      $('#dL').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; maj(); t.liens.splice(+b.dataset.i, 1); lignesLiens(); maj(); };
+      $('#dBr').onclick = function () { maj(); localStorage.setItem('prbrouillon', JSON.stringify(t)); toast('Brouillon enregistré'); };
+      $('#dPub').onclick = function () {
+        maj(); var bad = t.liens.filter(function (x) { return !/^https:\/\//.test(x.url); }); if (bad.length) return toast('Les liens doivent commencer par https://', true);
+        sb.from('config').upsert({ cle: 'theme', valeur: { nom: t.nomModele || t.nom || 'Perso', accent: t.accent, fond: t.fond, texte: t.texte, rayon: t.rayon, anim: t.anim, liens: t.liens }, maj_le: new Date().toISOString() }).then(function (r) { if (r.error) return err(r.error); localStorage.removeItem('prbrouillon'); toast('Design publié'); });
+      };
+      return null;
+    });
+  };
+
+  // ---------- paramètres ----------
+  VUES.params = function () {
+    $('#vue').innerHTML = '<div class="grille" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="carte"><h3>Compte</h3><p class="soft">Connecté : <b style="color:var(--txt)">' + esc(moi.email) + '</b></p><p class="soft">Serveur : ' + esc((JSON.parse(localStorage.getItem('pra') || '{}').url) || '') + '</p></div><div class="carte"><h3>Apparence</h3><p class="soft">Bascule entre mode sombre et clair avec le bouton 🌓 en haut.</p></div><div class="carte"><h3>Aide</h3><p class="soft">Codes : onglet Codes. Annonces et sondages : onglet Annonces. Mises à jour : onglet Mises à jour. Design de l\'application : onglet Design. Fichier SQL : à exécuter une fois dans Supabase.</p></div></div>';
+    return Promise.resolve();
+  };
+})();
+</script>
+</body>
+</html>
