@@ -1,6 +1,6 @@
 {
- "name": "PR S. Auto - Espace créateur",
- "short_name": "PR Auto",
+ "name": "Espace Admin BOT PR Social",
+ "short_name": "Espace Admin BOT PR Social",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
